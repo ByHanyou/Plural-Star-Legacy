@@ -1,4 +1,4 @@
-package com.pluralspace.app.legacy
+package com.pluralstar.app.legacy
 
 import android.app.Application
 import com.facebook.react.PackageList

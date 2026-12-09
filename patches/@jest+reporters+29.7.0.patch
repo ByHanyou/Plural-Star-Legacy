@@ -1,0 +1,24 @@
+diff --git a/node_modules/@jest/reporters/build/CoverageReporter.js b/node_modules/@jest/reporters/build/CoverageReporter.js
+index 48ba4fe..9eeae41 100644
+--- a/node_modules/@jest/reporters/build/CoverageReporter.js
++++ b/node_modules/@jest/reporters/build/CoverageReporter.js
+@@ -26,7 +26,7 @@ function _chalk() {
+   return data;
+ }
+ function _glob() {
+-  const data = _interopRequireDefault(require('glob'));
++  const data = _interopRequireDefault(require('glob').glob);
+   _glob = function () {
+     return data;
+   };
+@@ -372,7 +372,9 @@ class CoverageReporter extends _BaseReporter.default {
+               // of execution time.
+               if (filesByGlob[absoluteThresholdGroup] === undefined) {
+                 filesByGlob[absoluteThresholdGroup] = _glob()
+-                  .default.sync(absoluteThresholdGroup)
++                  .default.sync(absoluteThresholdGroup, {
++                    windowsPathsNoEscape: process.platform === 'win32'
++                  })
+                   .map(filePath => path().resolve(filePath));
+               }
+               if (filesByGlob[absoluteThresholdGroup].indexOf(file) > -1) {

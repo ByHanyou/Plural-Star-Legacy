@@ -20,7 +20,7 @@
     <img src="https://img.buymeacoffee.com/button-api/?text=Support+PS&amp;emoji=%E2%98%95&amp;slug=PluralStar&amp;button_colour=151929&amp;font_colour=ffffff&amp;font_family=Cookie&amp;outline_colour=ffffff&amp;coffee_colour=FFDD00" alt="Support Plural Star on Buy Me a Coffee" />
   </a>
   &nbsp;
-  <a href="https://discord.gg/FFQw33cu8m">
+  <a href="https://discord.gg/ayEVpKEXCr">
     <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join our Discord" />
   </a>
 </p>
@@ -127,7 +127,15 @@ Release builds are signed with the Plural Star release key, which is not in this
 
 **How the project fits together**
 
-- `src`, `App.tsx` and `index.js` are copied from Plural Star. The only edits are five `estimatedItemSize` lines that FlashList v1 needs.
+- `index.js` and all but 14 files in `src` are copied from Plural Star unchanged. Those 14 files and `App.tsx` carry small edits for this build:
+  - `src/components/FrontTimeline.tsx`, `src/screens/HistoryScreen.tsx`, `src/screens/JournalScreen.tsx` and `src/screens/MembersScreen.tsx` have five `estimatedItemSize` lines that FlashList v1 needs.
+  - `src/components/Sheet.tsx` uses the `scrollable` prop of true-sheet 2.
+  - `App.tsx` and `src/components/SplashView.tsx` set `backgroundColor="transparent"` and `translucent` on each `StatusBar`.
+  - `src/services/notify.ts` opens `com.pluralstar.app.legacy.MainActivity` when a notification is tapped.
+  - `src/cloud/cloudPlatform.ts`, `src/storage.ts`, `src/export/files.ts` and `src/utils/mediaUtils.ts` call react-native-blob-util 0.25 where Plural Star calls 1.x: `res.base64()` without `await`, `fs.lstat` in place of `fs.ls` with stats, `MediaCollection.copyToMediaStore` with `mimeType`, and `cancel` with a callback.
+  - `src/utils/safePicker.ts` waits with `InteractionManager.runAfterInteractions` where Plural Star calls `requestIdleCallback`.
+  - In `src/services/LiveActivityService.ts` and `src/services/frontNotification.ts` the friends lines travel as a fourth argument of `updateFrontLiveActivity`, where Plural Star has a separate `updateFriendsLiveActivity`. That code runs on iOS only, so it never runs in this build.
+- To bring a change over from Plural Star, copy the changed files and keep these edits. Copying the whole `src` folder across removes them.
 - `legacy/` holds small adapters that give the shared code the same APIs it uses in Plural Star, on top of the older libraries this build needs.
 - `patches/` holds the fixes applied to installed packages on every `npm install`.
 - `android/notifee-core/` is the native notification core from react-native-notify-kit, built from source.
@@ -157,4 +165,4 @@ Plural Star is free, always, and so is PS Legacy. If it's been useful to you, a 
 ## Contact
 
 **The Hanyou System**  
-[Discord](https://discord.gg/FFQw33cu8m) · [r/PluralStar](https://www.reddit.com/r/PluralStar/) · [GitHub Issues](https://github.com/ByHanyou/Plural-Star-Legacy/issues)
+[Discord](https://discord.gg/ayEVpKEXCr) · [r/PluralStar](https://www.reddit.com/r/PluralStar/) · [GitHub Issues](https://github.com/ByHanyou/Plural-Star-Legacy/issues)

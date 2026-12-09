@@ -44,6 +44,7 @@ export const KEYS = {
   medical: 'ps:medical',
   planner: 'ps:planner',
   lastLocation: 'ps:lastLocation',
+  lastLocationGps: 'ps:lastLocationGps',
 };
 
 const CRITICAL_KEYS = new Set([

@@ -21,7 +21,7 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.pluralspace.app.legacy"
+    namespace "com.pluralstar.app.legacy"
 
     buildFeatures {
         prefab true
@@ -31,8 +31,8 @@ android {
         applicationId "com.pluralspace.app.legacy"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 89
-        versionName "1.23.3"
+        versionCode 90
+        versionName "1.24.0"
     }
 
     signingConfigs {
@@ -71,11 +71,11 @@ android {
 
 dependencies {
     implementation("com.facebook.react:react-android")
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("com.facebook.fresco:animated-gif:3.6.0")
     implementation("com.facebook.fresco:animated-webp:3.6.0")
     implementation("com.facebook.fresco:webpsupport:3.6.0")
-    implementation("androidx.activity:activity:1.9.3")
+    implementation("androidx.activity:activity:1.13.0")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

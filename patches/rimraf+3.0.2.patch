@@ -1,0 +1,49 @@
+diff --git a/node_modules/rimraf/rimraf.js b/node_modules/rimraf/rimraf.js
+index 34da417..1310a42 100644
+--- a/node_modules/rimraf/rimraf.js
++++ b/node_modules/rimraf/rimraf.js
+@@ -3,14 +3,16 @@ const path = require("path")
+ const fs = require("fs")
+ let glob = undefined
+ try {
+-  glob = require("glob")
++  glob = require("glob").glob
+ } catch (_err) {
+   // treat glob as optional.
+ }
+
+ const defaultGlobOpts = {
+   nosort: true,
+-  silent: true
++  silent: true,
++  windowsPathsNoEscape: process.platform === "win32",
++  magicalBraces: true
+ }
+
+ // for EMFILE handling
+@@ -103,14 +105,14 @@ const rimraf = (p, options, cb) => {
+     })
+   }
+
+-  if (options.disableGlob || !glob.hasMagic(p))
++  if (options.disableGlob || !glob.hasMagic(p, options.glob))
+     return afterGlob(null, [p])
+
+   options.lstat(p, (er, stat) => {
+     if (!er)
+       return afterGlob(null, [p])
+
+-    glob(p, options.glob, afterGlob)
++    glob(p, options.glob).then(results => afterGlob(null, results), afterGlob)
+   })
+
+ }
+@@ -266,7 +268,7 @@ const rimrafSync = (p, options) => {
+
+   let results
+
+-  if (options.disableGlob || !glob.hasMagic(p)) {
++  if (options.disableGlob || !glob.hasMagic(p, options.glob)) {
+     results = [p]
+   } else {
+     try {

@@ -1,4 +1,4 @@
-package com.pluralspace.app.legacy
+package com.pluralstar.app.legacy
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

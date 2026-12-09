@@ -1,11 +1,11 @@
 diff --git a/node_modules/react-native-image-picker/android/src/main/java/com/imagepicker/ImagePickerModuleImpl.java b/node_modules/react-native-image-picker/android/src/main/java/com/imagepicker/ImagePickerModuleImpl.java
-index 56149f1..1706790 100644
+index 4bd8732..0935b7e 100644
 --- a/node_modules/react-native-image-picker/android/src/main/java/com/imagepicker/ImagePickerModuleImpl.java
 +++ b/node_modules/react-native-image-picker/android/src/main/java/com/imagepicker/ImagePickerModuleImpl.java
-@@ -169,16 +169,28 @@ public class ImagePickerModuleImpl implements ActivityEventListener {
+@@ -172,16 +172,28 @@ public class ImagePickerModuleImpl implements ActivityEventListener {
          }
      }
- 
+
 +    private synchronized Callback claimCallback() {
 +        Callback claimed = callback;
 +        callback = null;
@@ -19,7 +19,7 @@ index 56149f1..1706790 100644
 +        }
 +
          ExecutorService executor = Executors.newSingleThreadExecutor();
- 
+
          executor.submit(() -> {
              try {
 -                callback.invoke(getResponseMap(fileUris, options, reactContext));
@@ -35,7 +35,7 @@ index 56149f1..1706790 100644
              }
          });
      }
-@@ -195,14 +207,19 @@ public class ImagePickerModuleImpl implements ActivityEventListener {
+@@ -198,14 +210,19 @@ public class ImagePickerModuleImpl implements ActivityEventListener {
              if (requestCode == REQUEST_LAUNCH_IMAGE_CAPTURE) {
                  deleteFile(fileUri);
              }
@@ -58,5 +58,5 @@ index 56149f1..1706790 100644
              }
 +            return;
          }
- 
+
          switch (requestCode) {

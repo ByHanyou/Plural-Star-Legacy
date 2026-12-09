@@ -1,0 +1,17 @@
+diff --git a/node_modules/jest-config/build/normalize.js b/node_modules/jest-config/build/normalize.js
+index 62246fa..f81fbdd 100644
+--- a/node_modules/jest-config/build/normalize.js
++++ b/node_modules/jest-config/build/normalize.js
+@@ -782,7 +782,11 @@ async function normalize(
+             // We expand it to these paths. If not, we keep the original path
+             // for the future resolution.
+             const globMatches =
+-              typeof project === 'string' ? (0, _glob().sync)(project) : [];
++              typeof project === 'string'
++                ? (0, _glob().sync)(project, {
++                    windowsPathsNoEscape: process.platform === 'win32'
++                  })
++                : [];
+             return projects.concat(globMatches.length ? globMatches : project);
+           }, []);
+         break;
